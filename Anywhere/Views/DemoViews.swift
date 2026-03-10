@@ -84,18 +84,17 @@ struct DemoHomeView: View {
                                     .easeInOut(duration: 2)
                                 }
 
-                            if #available(iOS 26.0, *) {
-                                Circle()
-                                    .fill(.clear)
-                                    .frame(width: 140, height: 140)
-                                    .glassEffect(.clear, in: .circle)
-                                    .shadow(color: isConnected ? .cyan.opacity(0.4) : .black.opacity(0.08), radius: isConnected ? 24 : 8)
-                            } else {
-                                Circle()
-                                    .fill(.regularMaterial)
-                                    .frame(width: 140, height: 140)
-                                    .shadow(color: isConnected ? .cyan.opacity(0.4) : .black.opacity(0.08), radius: isConnected ? 24 : 8)
-                            }
+                            Circle()
+                                #if compiler(>=6.2)
+                                .fill(.clear)
+                                #else
+                                .fill(.regularMaterial)
+                                #endif
+                                .frame(width: 140, height: 140)
+                                #if compiler(>=6.2)
+                                .glassEffect(.clear, in: .circle)
+                                #endif
+                                .shadow(color: isConnected ? .cyan.opacity(0.4) : .black.opacity(0.08), radius: isConnected ? 24 : 8)
 
                             Image(systemName: "power")
                                 .font(.system(size: 44, weight: .light))
@@ -165,20 +164,17 @@ struct DemoHomeView: View {
 
     @ViewBuilder
     private func cardContent<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        if #available(iOS 26.0, *) {
-            content()
-                .padding(16)
-                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .glassEffect(.clear.interactive(), in: .rect(cornerRadius: 16))
-        } else {
-            content()
-                .padding(16)
-                .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(.regularMaterial)
-                )
-        }
+        content()
+            .padding(16)
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            #if compiler(>=6.2)
+            .glassEffect(.clear.interactive(), in: .rect(cornerRadius: 16))
+            #else
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(.regularMaterial)
+            )
+            #endif
     }
 
     private static let byteFormatter: ByteCountFormatter = {

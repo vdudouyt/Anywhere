@@ -18,7 +18,7 @@ enum LatencyResult: Sendable {
 
 /// Tests full proxy round-trip latency by establishing a proxy connection
 /// and sending an HTTP request through the proxy chain.
-nonisolated enum LatencyTester {
+enum LatencyTester {
 
     /// Per-test timeout.
     private static let timeout: Duration = .seconds(10)
