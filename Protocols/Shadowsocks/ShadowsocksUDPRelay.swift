@@ -11,7 +11,7 @@ import CommonCrypto
 import os.log
 import Security
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "SS-UDP-Relay")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "SS-UDP-Relay")
 
 // MARK: - ShadowsocksUDPRelay
 
@@ -39,7 +39,7 @@ class ShadowsocksUDPRelay {
 
     // UDP socket
     private var fd: Int32 = -1
-    private let socketQueue = DispatchQueue(label: "com.argsment.Anywhere.ss-udp-relay")
+    private let socketQueue = DispatchQueue(label: "com.liberovpn.Anywhere.ss-udp-relay")
     private var readSource: DispatchSourceRead?
     private var readSourceResumed = false
     private var cancelled = false

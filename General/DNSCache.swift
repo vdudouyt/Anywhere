@@ -8,7 +8,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "DNSCache")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "DNSCache")
 
 /// Thread-safe DNS cache that wraps `getaddrinfo` with TTL-based caching.
 ///

@@ -8,11 +8,11 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "DirectUDP")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "DirectUDP")
 
 class DirectUDPRelay {
     private var fd: Int32 = -1
-    private let socketQueue = DispatchQueue(label: "com.argsment.Anywhere.direct-udp")
+    private let socketQueue = DispatchQueue(label: "com.liberovpn.Anywhere.direct-udp")
     private var readSource: DispatchSourceRead?
     private var readSourceResumed = false
     private var cancelled = false

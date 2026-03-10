@@ -10,7 +10,7 @@ import CryptoKit
 import Security
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "TLS")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "TLS")
 
 // MARK: - TLSClient
 
@@ -810,7 +810,7 @@ class TLSClient {
     /// Reads `trustedCertificateSHA256s` from the App Group UserDefaults (shared with
     /// the main app's ``CertificateStore``).
     private static func isUserTrusted(certificate: SecCertificate) -> Bool {
-        guard let defaults = UserDefaults(suiteName: "group.com.argsment.Anywhere"),
+        guard let defaults = UserDefaults(suiteName: "group.com.liberovpn.Anywhere"),
               let trusted = defaults.stringArray(forKey: "trustedCertificateSHA256s"),
               !trusted.isEmpty else {
             return false

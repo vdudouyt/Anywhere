@@ -8,7 +8,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "HTTP2")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "HTTP2")
 
 // MARK: - Error
 
@@ -72,7 +72,7 @@ class HTTP2Connection: NaiveTunnel {
 
     private var state: State = .idle
     /// Serial queue protecting all mutable state.
-    private let queue = DispatchQueue(label: "com.argsment.Anywhere.http2")
+    private let queue = DispatchQueue(label: "com.liberovpn.Anywhere.http2")
 
     private var flowControl = HTTP2FlowControl()
     private var receiveBuffer = Data()

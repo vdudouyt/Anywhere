@@ -8,7 +8,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "MuxSession")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "MuxSession")
 
 class MuxSession {
     let sessionID: UInt16

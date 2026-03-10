@@ -8,6 +8,6 @@
 import Foundation
 
 final class AWCore {
-    static let suiteName = "group.com.argsment.Anywhere"
+    static let suiteName = "group.com.liberovpn.Anywhere"
     static let userDefaults = UserDefaults(suiteName: suiteName)!
 }

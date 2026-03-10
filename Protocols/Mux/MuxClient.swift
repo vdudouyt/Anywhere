@@ -8,7 +8,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "MuxClient")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "MuxClient")
 
 class MuxClient {
     let configuration: ProxyConfiguration

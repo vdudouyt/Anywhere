@@ -8,7 +8,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere", category: "LatencyTester")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere", category: "LatencyTester")
 
 enum LatencyResult: Sendable {
     case testing

@@ -8,7 +8,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "HTTP11")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "HTTP11")
 
 // MARK: - HTTP11Connection
 
@@ -38,7 +38,7 @@ class HTTP11Connection: NaiveTunnel {
 
     private var connected = false
     /// Serial queue protecting all mutable state.
-    private let queue = DispatchQueue(label: "com.argsment.Anywhere.http11")
+    private let queue = DispatchQueue(label: "com.liberovpn.Anywhere.http11")
 
     /// HTTP/1.1 CONNECT does not support NaiveProxy padding.
     private(set) var negotiatedPaddingType = NaivePaddingNegotiator.PaddingType.none

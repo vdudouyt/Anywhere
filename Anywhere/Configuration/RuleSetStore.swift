@@ -9,7 +9,7 @@ import Foundation
 import Combine
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere", category: "RuleSetStore")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere", category: "RuleSetStore")
 
 @MainActor
 class RuleSetStore: ObservableObject {
@@ -146,7 +146,7 @@ class RuleSetStore: ObservableObject {
 
         CFNotificationCenterPostNotification(
             CFNotificationCenterGetDarwinNotifyCenter(),
-            CFNotificationName("com.argsment.Anywhere.routingChanged" as CFString),
+            CFNotificationName("com.liberovpn.Anywhere.routingChanged" as CFString),
             nil, nil, true
         )
     }

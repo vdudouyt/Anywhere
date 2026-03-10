@@ -9,7 +9,7 @@ import Foundation
 import NetworkExtension
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "LWIPStack")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "LWIPStack")
 
 // MARK: - LWIPStack
 
@@ -26,10 +26,10 @@ class LWIPStack {
     // MARK: Properties
 
     /// Serial queue for all lwIP operations (lwIP is not thread-safe).
-    let lwipQueue = DispatchQueue(label: "com.argsment.Anywhere.lwip")
+    let lwipQueue = DispatchQueue(label: "com.liberovpn.Anywhere.lwip")
 
     /// Queue for writing packets back to the tunnel.
-    private let outputQueue = DispatchQueue(label: "com.argsment.Anywhere.output")
+    private let outputQueue = DispatchQueue(label: "com.liberovpn.Anywhere.output")
 
     private var packetFlow: NEPacketTunnelFlow?
     private(set) var configuration: ProxyConfiguration?
@@ -312,7 +312,7 @@ class LWIPStack {
                 let stack = Unmanaged<LWIPStack>.fromOpaque(observer).takeUnretainedValue()
                 stack.handleSettingsChanged()
             },
-            "com.argsment.Anywhere.settingsChanged" as CFString,
+            "com.liberovpn.Anywhere.settingsChanged" as CFString,
             nil,
             .deliverImmediately
         )
@@ -325,7 +325,7 @@ class LWIPStack {
                 let stack = Unmanaged<LWIPStack>.fromOpaque(observer).takeUnretainedValue()
                 stack.handleRoutingChanged()
             },
-            "com.argsment.Anywhere.routingChanged" as CFString,
+            "com.liberovpn.Anywhere.routingChanged" as CFString,
             nil,
             .deliverImmediately
         )

@@ -8,7 +8,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "BSDSocket")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "BSDSocket")
 
 // MARK: - RawTransport
 
@@ -86,7 +86,7 @@ class BSDSocket: RawTransport {
 
     /// Internal serial queue that serializes all state access,
     /// preventing data races when callers use concurrent queues.
-    private let socketQueue = DispatchQueue(label: "com.argsment.Anywhere.bsdsocket")
+    private let socketQueue = DispatchQueue(label: "com.liberovpn.Anywhere.bsdsocket")
 
     // Read state
     private var readSource: DispatchSourceRead?

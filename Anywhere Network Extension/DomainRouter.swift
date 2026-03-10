@@ -8,7 +8,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "DomainRouter")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "DomainRouter")
 
 enum RouteAction {
     case direct
@@ -39,7 +39,7 @@ class DomainRouter {
         ipv6CIDRRules.removeAll()
         configurationMap.removeAll()
 
-        guard let containerURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.argsment.Anywhere") else {
+        guard let containerURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.liberovpn.Anywhere") else {
             logger.error("[DomainRouter] App Group container not available")
             return
         }

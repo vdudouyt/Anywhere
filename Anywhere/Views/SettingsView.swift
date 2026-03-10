@@ -125,7 +125,7 @@ struct SettingsView: View {
     private func notifySettingsChanged() {
         CFNotificationCenterPostNotification(
             CFNotificationCenterGetDarwinNotifyCenter(),
-            CFNotificationName("com.argsment.Anywhere.settingsChanged" as CFString),
+            CFNotificationName("com.liberovpn.Anywhere.settingsChanged" as CFString),
             nil, nil, true
         )
     }

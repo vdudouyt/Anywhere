@@ -9,7 +9,7 @@ import NetworkExtension
 import Network
 import os.log
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "PacketTunnel")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "PacketTunnel")
 
 class PacketTunnelProvider: NEPacketTunnelProvider {
     private let lwipStack = LWIPStack()
@@ -36,7 +36,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
         guard let configurationDict = options?["config"] as? [String: Any],
               let configuration = Self.parseConfiguration(from: configurationDict) else {
             logger.error("[VPN] Invalid or missing configuration in options")
-            completionHandler(NSError(domain: "com.argsment.Anywhere", code: 1, userInfo: [NSLocalizedDescriptionKey: "Invalid configuration"]))
+            completionHandler(NSError(domain: "com.liberovpn.Anywhere", code: 1, userInfo: [NSLocalizedDescriptionKey: "Invalid configuration"]))
             return
         }
 

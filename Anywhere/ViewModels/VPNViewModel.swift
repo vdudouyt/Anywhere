@@ -561,7 +561,7 @@ class VPNViewModel {
 
         // Configure the VPN
         let tunnelProtocol = NETunnelProviderProtocol()
-        tunnelProtocol.providerBundleIdentifier = "com.argsment.Anywhere.Network-Extension"
+        tunnelProtocol.providerBundleIdentifier = "com.liberovpn.Anywhere.Network-Extension"
         tunnelProtocol.serverAddress = "Anywhere"
 
         manager.protocolConfiguration = tunnelProtocol

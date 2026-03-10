@@ -11,7 +11,7 @@ import CommonCrypto
 import os.log
 import Security
 
-private let logger = Logger(subsystem: "com.argsment.Anywhere.Network-Extension", category: "SS2022")
+private let logger = Logger(subsystem: "com.liberovpn.Anywhere.Network-Extension", category: "SS2022")
 
 // MARK: - Constants
 
