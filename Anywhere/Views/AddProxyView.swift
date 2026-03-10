@@ -66,43 +66,27 @@ struct AddProxyView: View {
                 }
             }
 
-            if #available(iOS 26.0, *) {
-                Button {
-                    handleContinue()
-                } label: {
-                    if isLoading {
-                        ProgressView()
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 10)
-                    } else {
-                        Text("Continue")
-                            .fontWeight(.semibold)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 10)
-                    }
+            Button {
+                handleContinue()
+            } label: {
+                if isLoading {
+                    ProgressView()
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                } else {
+                    Text("Continue")
+                        .fontWeight(.semibold)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
                 }
-                .disabled(isContinueDisabled)
-                .buttonStyle(.glassProminent)
-                .geometryGroup()
-            } else {
-                Button {
-                    handleContinue()
-                } label: {
-                    if isLoading {
-                        ProgressView()
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 10)
-                    } else {
-                        Text("Continue")
-                            .fontWeight(.semibold)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 10)
-                    }
-                }
-                .disabled(isContinueDisabled)
-                .buttonStyle(.borderedProminent)
-                .geometryGroup()
             }
+            .disabled(isContinueDisabled)
+            #if compiler(>=6.2)
+            .buttonStyle(.glassProminent)
+            #else
+            .buttonStyle(.borderedProminent)
+            #endif
+            .geometryGroup()
         }
         .padding(20)
         .frame(maxHeight: .infinity, alignment: .bottom)
@@ -138,27 +122,17 @@ struct AddProxyView: View {
 
             Spacer(minLength: 0)
 
-            if #available(iOS 26.0, *) {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark")
-                        .frame(width: 15, height: 15)
-                        .padding(10)
-                        .glassEffect(.regular.interactive(), in: .circle)
-                }
-                .buttonStyle(.plain)
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .frame(width: 15, height: 15)
+                    .padding(10)
+                    #if compiler(>=6.2)
+                    .glassEffect(.regular.interactive(), in: .circle)
+                    #endif
             }
-            else {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark")
-                        .frame(width: 15, height: 15)
-                        .padding(10)
-                }
-                .buttonStyle(.plain)
-            }
+            .buttonStyle(.plain)
         }
     }
 
